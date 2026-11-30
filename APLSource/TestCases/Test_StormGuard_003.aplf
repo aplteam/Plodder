@@ -1,5 +1,5 @@
  R←Test_StormGuard_003(stopFlag batchFlag);⎕TRAP;parms;counts;html;i
-⍝ `[TRAP]StormResetAfter`: an error that has not occurred for that many hours starts again at 1.
+⍝ [TRAP]StormResetAfter: an error that has not occurred for that many hours starts again at 1.
 ⍝ 0.0014 hours is about 5 seconds: long enough for three crashes in a row even with code coverage,
 ⍝ short enough for the test case not to wait for long.
  ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')

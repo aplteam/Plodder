@@ -1,6 +1,6 @@
  R←Test_Misc_007(stopFlag batchFlag);⎕TRAP;folder;g;logFolder
-⍝ Exercise `OpenAppLog`: the application log must end up in `[LOGGING]Folder`, with or without
-⍝ a trailing separator there, and must not be created at all with `[LOGGING]Log = 0`.
+⍝ OpenAppLog creates app-log.txt in [LOGGING]Folder, with or without a trailing separator.
+⍝ With `[LOGGING]Log = 0` it must not create the file at all.
  ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

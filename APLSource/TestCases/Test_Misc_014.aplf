@@ -1,6 +1,6 @@
  R←Test_Misc_014(stopFlag batchFlag);⎕TRAP;g;r;os;folder
-⍝ Exercise `GetAppFolder`: the result must be `filename` in a folder named after [CONFIG]AppName,
-⍝ which sits in the user's own data folder of the current operating system.
+⍝ Exercise GetAppFolder: the result is filename in an AppName folder in the user's data folder.
+⍝ The folder is named after [CONFIG]AppName; where the data folder is depends on the operating system.
 ⍝ The Windows Service branch is not covered: it depends on the command line.
  ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
  R←T._Failed

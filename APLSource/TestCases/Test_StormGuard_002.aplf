@@ -1,6 +1,6 @@
  R←Test_StormGuard_002(stopFlag batchFlag);⎕TRAP;parms;counts;html;en
-⍝ `[TRAP]StormCeiling`: with a ceiling of 2, only two crashes within an hour get the full
-⍝ treatment, even when every one of them is a first occurrence.
+⍝ [TRAP]StormCeiling: with a ceiling of 2, only two crashes within an hour get full crash files.
+⍝ That holds even when every one of them is a first occurrence.
  ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
