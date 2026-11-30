@@ -20,6 +20,15 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </a>
 </div>
 <div class="h_tag">
+<a href="#201-from-2026-11-30" id="201-from-2026-11-30" class="autoheader_anchor">
+<h2 data-id="201-from-2026-11-30">2.0.1 from 2026-11-30</h2>
+</a>
+</div>
+<ul>
+<li>Bug fix for #3: when an existing <code>app-log.txt</code> did not end with a line break, the first new line was glued onto the last line in the file. <code>OpenAppLog</code> now adds the missing line break.</li>
+<li>New version of Rumba integrated with some bug fixes</li>
+</ul>
+<div class="h_tag">
 <a href="#200-from-2026-11-25" id="200-from-2026-11-25" class="autoheader_anchor">
 <h2 data-id="200-from-2026-11-25">2.0.0 from 2026-11-25</h2>
 </a>
@@ -40,7 +49,7 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <li>The start-up report in <code>log.txt</code> shows the storm guard settings in force, including the defaults for entries missing from the INI file.</li>
 <li><strong>BREAKING CHANGE</strong>: an early Ride is now requested with <code>-ride=n</code> on the command line, as the ReadMe and <code>Admin.PrintInstallAsServiceCommand</code> always said. The code used to look for <code>-port=n</code>.</li>
 <li><code>[CONFIG]TestFlag</code> now defaults to 0. <code>Run</code> failed when neither its right argument nor the INI file supplied a test flag.</li>
-<li>Plodder now checks more of the INI file at start-up: it rejects an empty <code>OnRequest</code>, handlers that are niladic, dyadic or return no result, and invalid values of <code>Port</code>, <code>Secure</code>, <code>MaxNoOfThreads</code> and <code>[LOGGING]Log</code>.</li>
+<li>Plodder now checks more of the INI file at start-up: it rejects an empty <code>OnRequest</code>, handlers that are niladic, dyadic or return no result, and invalid values of <code>Port</code>, <code>Secure</code>, <code>MaxNoOfThreads</code>, <code>[LOGGING]Log</code>, <code>[LOGGING]LogConga</code> and <code>[LOGGING]LogRumba</code>.</li>
 <li>The headers <code>X-API-KEY</code> and <code>X-AUTH-TOKEN</code> are now masked in saved requests as well.</li>
 <li>The ReadMe has a new section “Starting the server” that explains the arguments of <code>Run</code> and what happens after a crash.</li>
 <li>Crash reports are more careful with credentials. See “Credentials in crash reports and logs” in the ReadMe.
@@ -67,9 +76,14 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <li>The sample application answered any request with a query string with 404: it compared the whole request target, query included, with its routes.</li>
 <li><code>Shutdown</code> never closed Conga, because it looked for <code>DRC</code> in the wrong namespace.</li>
 <li><code>GetAppFolder</code> returned the folder without the file name when running as a Windows Service.</li>
+<li><code>[LOGGING]LogHTTP = 2</code> stopped the server from starting: Rumba's <code>OpenLogFile</code> failed with a DOMAIN ERROR. Fixed by a new version of RumbaLean.</li>
+<li>An error in the application's <code>OnHeader</code> stopped the server with exit code 125. The client now gets a 500, and the server carries on. Fixed by a new version of RumbaLean.</li>
+<li>When <code>OnHeader</code> answered a request itself, the request still went on to <code>OnRequest</code>, which processed it although the client never saw that answer. An <code>OnHeader</code> that rejected a request, for example for missing authorization, therefore did not stop it from being processed. Fixed by a new version of RumbaLean.</li>
 </ul></li>
-<li><code>GetAppFolder</code> now returns a folder the user can write to on Linux and macOS: <code>$XDG_DATA_HOME/{appName}/</code> (or <code>~/.local/share/{appName}/</code>) and <code>~/Library/Application Support/{appName}/</code>. It used to return <code>/etc/{appName}/</code> and <code>/usr/local/{appName}/</code>.</li>
+<li><code>GetAppFolder</code> now returns a folder the user can write to on Linux and macOS: <code>$XDG_DATA_HOME/{appName}/</code> (or <code>~/.local/share/{appName}/</code>) and <code>~/Library/Application Support/{appName}/</code>. It used to return <code>/etc/{appName}/</code> and <code>/usr/local/{appName}/</code>. For a Windows Service it now takes the folder of <code>⎕WSID</code> instead of the second command line argument, which a bound EXE does not have.</li>
+<li>The ReadMe has a new section “The handlers” that describes what <code>OnStart</code>, <code>OnHeader</code>, <code>OnRequest</code> and <code>OnCongaTimeout</code> get, must return, and what an error in each of them does.</li>
 <li><code>Shutdown</code> now ends by calling <code>OFF</code>. In a development environment it therefore quits only when the command line carries <code>OFF=1</code>; it used to check an environment variable <code>OFF</code> as well.</li>
+<li><code>Shutdown</code> now kills all other threads, Rumba's included, before it closes Conga, and waits up to five seconds for them to end.</li>
 <li>Packages updated: HandleError 5.2.0, MarkAPL 16.0.0, and with it CommTools 3.2.0.</li>
 </ul>
 <div class="h_tag">

@@ -1,6 +1,10 @@
 # Plodder Release Notes
 
 
+## 2.0.1 from 2026-11-30
+* Bug fix for #3: when an existing `app-log.txt` did not end with a line break, the first new line was glued onto the last line in the file. `OpenAppLog` now adds the missing line break.
+* New version of Rumba integrated with some bug fixes
+
 ## 2.0.0 from 2026-11-25
 * **BREAKING CHANGES** in MarkAPL 16, which applications can use as `M`:
   * `Init` and `MakeHTML_Doc` no longer change the parameter namespace passed to them. Whatever `Init` establishes, including parameters embedded in the document, is now in `ns.parms`. So call `ns.parms M.MakeHTML_Doc ns.html` rather than `parms M.MakeHTML_Doc ns.html`.
@@ -159,6 +163,7 @@
 ## 1.0.0 from 2021-11-11
 * Finally!
 * New version of FilesAndDirs included
+
 
 
 
