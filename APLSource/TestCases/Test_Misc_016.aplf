@@ -1,0 +1,28 @@
+ R←Test_Misc_016(stopFlag batchFlag);⎕TRAP;folder;logFolder;filename;g;seed;expected;tie;found;CRLF
+⍝ OpenAppLog adds a line break to an app-log.txt that does not end with one (issue #3).
+⍝ A file that already ends with a line break, or is empty, stays as it is.
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ CRLF←⎕UCS 13 10
+ folder←∆GetTestFolder,'/Test_Misc_016'
+ logFolder←folder,'/Logs/'
+ filename←logFolder,'app-log.txt'
+ ##.Plodder.⎕SHADOW'F'                              ⍝ A local of `Run` in a running server,
+ ##.Plodder.F←##.FilesAndDirs                       ⍝ so it must be established here
+
+ :For (seed expected) :In ('abc'('abc',CRLF))(('abc',CRLF)('abc',CRLF))('' '')
+     g←⎕NS''
+     g.INI←∆CreateIni'Test_Misc_016'('[LOGGING]' 'Log = 1'('Folder = ''',logFolder,''''))
+     'CREATE!'##.FilesAndDirs.CheckPath logFolder
+     tie←filename ⎕NCREATE 0
+     seed ⎕NAPPEND tie
+     ⎕NUNTIE tie
+     g←##.Plodder.OpenAppLog g
+     found←⎕NREAD g.AppLogTie 80(⎕NSIZE g.AppLogTie)0
+     ⎕NUNTIE g.AppLogTie
+     →T.PassesIf expected≡found
+ :EndFor
+
+ R←T._OK
+⍝Done

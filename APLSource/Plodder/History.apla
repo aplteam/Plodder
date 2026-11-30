@@ -1,4 +1,8 @@
 (
+ '* 2.0.1 from 2026-11-30'
+ '  * Bug fix for #3: when an existing `app-log.txt` did not end with a line break, the first new line was glued'
+ '    onto the last line in the file. `OpenAppLog` now adds the missing line break.'
+ '  * New version of Rumba integrated with some bug fixes'
  '* 2.0.0 from 2026-11-25'
  '  * Breaking: `MarkAPL` 16 (available as `M`) no longer changes the parameter namespace passed to `Init` and'
  '    `MakeHTML_Doc`. Pass `ns.parms` to `MakeHTML_Doc`. A link in a header is now shown as text.'

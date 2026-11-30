@@ -1,8 +1,13 @@
- G←OpenAppLog G;filename
+ G←OpenAppLog G;filename;size
  :If G.INI.Get'Logging:Log'
      filename←(F.AddTrailingSep⊃G.INI.Get'Logging:Folder'),'app-log.txt'
      :If F.IsFile filename
          G.AppLogTie←filename ⎕NTIE 0
+         size←⎕NSIZE G.AppLogTie
+         :If 0<size
+         :AndIf (⎕UCS 10)≠⎕NREAD G.AppLogTie 80 1(size-1)
+             (⎕UCS 13 10)⎕NAPPEND G.AppLogTie     ⍝ A line cut short must not swallow the next one
+         :EndIf
      :Else
          G.AppLogTie←filename ⎕NCREATE 0
      :EndIf
