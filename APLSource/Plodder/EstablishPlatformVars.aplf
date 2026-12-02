@@ -3,4 +3,5 @@
  G.IsWin←'Win'≡3↑platform
  G.IsMacOS←'Mac'≡3↑platform
  G.IsUnix←0=G.(IsWin+IsMacOS)
+ G.IsRuntime←~##.APLTreeUtils2.IsDevelopment   ⍝ Test cases may set it to pretend to be a runtime
 ⍝Done

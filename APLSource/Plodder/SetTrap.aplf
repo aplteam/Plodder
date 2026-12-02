@@ -1,13 +1,12 @@
  TRAP←{force}SetTrap G;folder;appName
 ⍝ General error trapping in case something goes horribly wrong.
-⍝ `force` is optional: 1 establishes error trapping, 0 does not, not even in a Runtime, and ¯1, the
-⍝ default, establishes it in a Runtime but not in development.
-⍝ With 0, HandleError is not asked at all: it would establish error trapping in a Runtime anyway.
+⍝ `force` is optional: 1 establishes error trapping, 0 does not. ¯1, the default, counts as 1.
+⍝ In a runtime (G.IsRuntime) error trapping is established whatever `force` says: an untrapped
+⍝ error there ends the server without leaving any trace.
+⍝ With 0, HandleError is not asked at all: it would establish error trapping in a runtime anyway.
 ⍝ Requires #.ErrorParms to exist!
  force←{0<⎕NC ⍵:⍎⍵ ⋄ ¯1}'force'
- :If ¯1=force
-     force←~A.IsDevelopment
- :EndIf
+ force←G.IsRuntime∨0≠force
  appName←G.AppName
  folder←⊃G.INI.Get'Trap:Folder'
  #.ErrorParms.errorFolder←folder

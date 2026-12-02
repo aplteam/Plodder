@@ -20,13 +20,15 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </a>
 </div>
 <div class="h_tag">
-<a href="#201-from-2026-11-30" id="201-from-2026-11-30" class="autoheader_anchor">
-<h2 data-id="201-from-2026-11-30">2.0.1 from 2026-11-30</h2>
+<a href="#201-from-2026-12-02" id="201-from-2026-12-02" class="autoheader_anchor">
+<h2 data-id="201-from-2026-12-02">2.0.1 from 2026-12-02</h2>
 </a>
 </div>
 <ul>
+<li>In a runtime, errors are now always trapped, whatever <code>[TRAP]Policy</code>, <code>[TRAP]Rumba</code> or the trap flag of <code>Run</code> say: an untrapped error would end the server without leaving any trace. This takes back the change in 2.0.0 that made 0 mean “no error trapping, not even in a runtime”. In a development session 0 still switches trapping off. <code>[TRAP]Policy = ¯1</code> now counts as 1, and a missing entry does too.</li>
 <li>Bug fix for #3: when an existing <code>app-log.txt</code> did not end with a line break, the first new line was glued onto the last line in the file. <code>OpenAppLog</code> now adds the missing line break.</li>
 <li>New version of Rumba integrated with some bug fixes</li>
+<li>The INI comment on <code>[TRAP]Rumba</code> said that Rumba always traps in a runtime. It did not: Plodder now makes sure of it.</li>
 </ul>
 <div class="h_tag">
 <a href="#200-from-2026-11-25" id="200-from-2026-11-25" class="autoheader_anchor">

@@ -139,9 +139,19 @@ The server is started by the operator `Run`:
 
 * `iniFile` is optional and names the INI file. It defaults to `server.ini`. A relative name is resolved against the current directory, which Plodder sets to the folder the workspace was loaded from.
 * `fns` is a function that gets `G` as its right argument (see [Access to Server Configuration](#access-to-server-configuration)) and must return 1. It is called after the INI file has been processed and the log files have been opened, and before the server starts. Use it for whatever your application has to establish first, or pass `{1}` if there is nothing to do.
-* `flags` holds up to two flags: the test flag and the trap flag. A missing flag, or ¯1, means that the INI file decides: `[CONFIG]TestFlag` (default 0) for the first, `[TRAP]Policy` and `[TRAP]Rumba` for the second. A 0 or 1 overrides the INI file; the trap flag then sets both `Policy` and `Rumba`. Production code normally passes `⍬`.
+* `flags` holds up to two flags: the test flag and the trap flag. A missing flag, or ¯1, means that the INI file decides: `[CONFIG]TestFlag` (default 0) for the first, `[TRAP]Policy` and `[TRAP]Rumba` for the second. A 0 or 1 overrides the INI file; the trap flag then sets both `Policy` and `Rumba`. In a runtime neither can switch error trapping off: see below. Production code normally passes `⍬`.
 
-`[TRAP]Policy` takes three values: 1 establishes Plodder's general error trap in any case, ¯1 only in a Runtime, and 0 never. With 0, an error that reaches the general trap is not processed by HandleError: no crash files are written, and `Run` does not end with `⎕OFF 125`, so whatever restarts the server on that exit code is not triggered. Use 0 for debugging only.
+`[TRAP]Policy` and `[TRAP]Rumba` have an effect only in a development session. In a runtime errors are always trapped, whatever the INI file or the trap flag say: an untrapped error there would end the server without leaving any trace.
+
+| `[TRAP]Policy` | Development session | Runtime |
+|---|---|---|
+| 1 | errors are trapped | errors are trapped |
+| 0 | errors are not trapped | errors are trapped |
+| ¯1 | treated as 1 | errors are trapped |
+
+A missing entry counts as 1. Up to version 2.0.0, ¯1 meant "trap in a runtime only", and in 2.0.0 0 meant "never trap, not even in a runtime". INI files from that time often still say ¯1, and they keep working. `[TRAP]Rumba`, 1 or 0, decides about the error trap that Rumba puts around the handlers, and it too matters only in a development session.
+
+With 0 in a development session, an error that reaches the general trap is not processed by HandleError: no crash files are written, and `Run` does not end with `⎕OFF 125`, so whatever restarts the server on that exit code is not triggered. Use 0 for debugging only.
 
 `Run` returns only when the server is stopped by its quit event. In a runtime it then ends with `⎕OFF`.
 

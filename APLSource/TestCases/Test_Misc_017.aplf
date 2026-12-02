@@ -1,0 +1,18 @@
+ R←Test_Misc_017(stopFlag batchFlag);⎕TRAP;g;parms;isRuntime;policy;rumba;trapFlag;expected
+⍝ EstablishTrapFlags follows [TRAP]Policy, [TRAP]Rumba and the trap flag in development, and always traps in a runtime.
+⍝ Each case: IsRuntime, the Policy line, [TRAP]Rumba, the trap flag, and the expected G.Trap and parms.Trap.
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ :For (isRuntime policy rumba trapFlag expected) :In (0 'Policy = 0' 1 ¯1(0 1))(0 'Policy = 1' 0 ¯1(1 0))(0 'Policy = ¯1' 0 ¯1(1 0))(0 '' 0 ¯1(1 0))(1 'Policy = 0' 0 ¯1(1 1))(0 'Policy = 1' 1 0(0 0))(1 'Policy = 1' 1 0(1 1))(0 'Policy = 0' 0 1(1 1))
+     g←⎕NS''
+     g.IsRuntime←isRuntime
+     g.INI←∆CreateIni'Test_Misc_017'('[TRAP]'policy)
+     parms←⎕NS''
+     parms.Trap←rumba
+     (g parms)←trapFlag ##.Plodder.EstablishTrapFlags(g parms)
+     →T.PassesIf expected≡g.Trap,parms.Trap
+ :EndFor
+
+ R←T._OK
+⍝Done

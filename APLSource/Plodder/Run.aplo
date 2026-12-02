@@ -26,9 +26,7 @@
  :Else
      G.TestFlag←0 G.INI.Get'CONFIG:TestFlag'
  :EndIf
- :If trapFlag∊0 1
-     G.Trap←parms.Trap←trapFlag ⍝ Otherwise both keep what the INI file says: [TRAP]Policy and [TRAP]Rumba
- :EndIf
+ (G parms)←trapFlag EstablishTrapFlags(G parms)
 
  parms←CheckServerParms parms
  ⍎parms.Context,'.G←G'          ⍝ Only now: CheckServerParms has made sure that `Context` exists

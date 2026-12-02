@@ -1,0 +1,15 @@
+ (G parms)←trapFlag EstablishTrapFlags(G parms)
+⍝ Sets G.Trap (Plodder's general error trap) and parms.Trap (Rumba's trap around the handlers).
+⍝ G.Trap comes from [TRAP]Policy: ¯1 counts as 1, and so does a missing entry.
+⍝ parms.Trap holds [TRAP]Rumba already: see CreateServerParms.
+⍝ A trapFlag of 0 or 1 overrides both; anything else leaves them to the INI file.
+⍝ In a runtime both are always 1, whatever the INI file or trapFlag say: an untrapped error
+⍝ there ends the server without leaving any trace.
+ G.Trap←0≠⊃1 G.INI.Get'TRAP:Policy'
+ :If (⊂trapFlag)∊0 1
+     G.Trap←parms.Trap←trapFlag
+ :EndIf
+ :If G.IsRuntime
+     G.Trap←parms.Trap←1
+ :EndIf
+⍝Done

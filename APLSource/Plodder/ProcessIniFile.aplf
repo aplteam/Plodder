@@ -2,13 +2,7 @@
 ⍝ Note that some entries from the INI file are copied over to G for convinience.
 ⍝ The INI instance is available from G (for Globals) as well: G.INI
  G.INI←⎕NEW ##.IniFiles(,⊂iniFilename)
- :If ¯1=G.INI.Get'Trap:Policy' ⍝ Not defined in INI file?
-     (~A.IsDevelopment)G.INI.Put'TRAP:Policy'
- :EndIf
  G.AppName←⊃G.INI.Get'Config:AppName'
- :If ¯1=G.Trap←G.INI.Get'TRAP:Policy'
-     G.Trap←~A.IsDevelopment
- :EndIf
  data←G.INI.Get ⍬ ⍬
  data[;1]←⊃,/(1++/¨0(≠⊆⊢)0=≢¨data[;1])⍴¨⊂¨(0<≢¨data[;1])⌿data[;1]
  data←({' '=⊃0⍴∊⍵}¨data[;3])⌿data
