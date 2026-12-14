@@ -1,6 +1,12 @@
 # Plodder Release Notes
 
 
+## 2.1.0 from 2026-12-14
+* MarkAPL updated to 16.2.0 
+* The note `SaveCrashRequest` adds to a crash report gave the full server path of the saved request.
+
+  It now names only the `.request.json` file, which is next to the report: `addToMsg` may leave the server, for example in a crash notification email.
+
 ## 2.0.1 from 2026-12-02
 * In a runtime, errors are now always trapped, whatever `[TRAP]Policy`, `[TRAP]Rumba` or the trap flag of `Run` say: an untrapped error would end the server without leaving any trace. 
   This takes back the change in 2.0.0 that made 0 mean "no error trapping, not even in a runtime". In a development session 0 still switches trapping off. `[TRAP]Policy = ¯1` now counts as 1, and a missing entry does too.
@@ -166,6 +172,7 @@
 ## 1.0.0 from 2021-11-11
 * Finally!
 * New version of FilesAndDirs included
+
 
 
 
