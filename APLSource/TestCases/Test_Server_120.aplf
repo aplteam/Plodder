@@ -1,4 +1,4 @@
- R←Test_Server_120(stopFlag batchFlag);⎕TRAP;c;q;r;noOf;before;new;report;html
+ R←Test_Server_120(stopFlag batchFlag);⎕TRAP;c;q;r;noOf;before;new;report;html;note
 ⍝ Ask for the "crash" page.
 ⍝ Besides HandleError's own files, the request must be saved next to them, without its credentials:
 ⍝ neither the header `Authorization` nor the query parameter `token` may show up.
@@ -28,6 +28,10 @@
  html←⊃⎕NGET(¯13↓⊃new),'.html'                  ⍝ `.request.json` is 13 characters
  →T.PassesIf~∨/'customFns failed'⍷html          ⍝ HandleError notes a failing customFns there
  →T.PassesIf∨/'Full request in'⍷html            ⍝ `SaveCrashRequest` points at its file ...
+ note←(¯1+⊃⍸'Full request in'⍷html)↓html
+ note←(¯1+note⍳'<')↑note                        ⍝ HandleError ends it with "<br>" or the end of the table cell
+ →T.PassesIf∨/(2⊃##.APLTreeUtils2.SplitPath⊃new)⍷note   ⍝ ... by its name ...
+ →T.PassesIf~∨/'/\'∊note                        ⍝ ... without the folder
  →T.PassesIf∨/'GET /crash'⍷html                 ⍝ ... and summarizes the request
  report←⎕JSON⊃⎕NGET⊃new
  →T.PassesIf'/crash?token=***&x=1'≡(⊃report.Messages).RequestTarget

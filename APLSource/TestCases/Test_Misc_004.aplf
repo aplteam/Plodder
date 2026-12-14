@@ -11,9 +11,11 @@
  raw←'GET /%C0 HTTP/1.1',CR,LF,'Host: localhost',CR,LF
  raw,←'Authorization: Bearer Test_Misc_004-secret',CR,LF
 
- ##.Plodder.⎕SHADOW'G'                              ⍝ Both are locals of `Run` in a running server,
+ ##.Plodder.⎕SHADOW'G'                              ⍝ All three are locals of `Run` in a running server,
  ##.Plodder.⎕SHADOW'R'                              ⍝ so they must be established here
+ ##.Plodder.⎕SHADOW'F'
  ##.Plodder.R←Rumba
+ ##.Plodder.F←##.FilesAndDirs
  ##.Plodder.G←⎕NS''
  g←##.Plodder.G
  g.Server←⎕NS''
@@ -54,7 +56,9 @@
  →T.PassesIf 2=≢note
  →T.PassesIf∨/'GET /%C0'⍷⊃note
  →T.PassesIf∨/'127.0.0.1'⍷⊃note
- →T.PassesIf∨/(filename,'.request.json')⍷⊃¯1↑note
+ →T.PassesIf∨/'"Test_Misc_004.request.json"'⍷⊃¯1↑note
+ →T.PassesIf~∨/'/\'∊⊃¯1↑note                       ⍝ The name of the file only ...
+ →T.PassesIf~∨/∆GetTestFolder⍷⊃,/note              ⍝ ... and the folder nowhere
  →T.PassesIf~∨/'Test_Misc_004-secret'⍷⊃,/note
 
  R←T._OK

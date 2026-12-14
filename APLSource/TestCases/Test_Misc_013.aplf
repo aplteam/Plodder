@@ -10,9 +10,11 @@
  raw←'POST /login?token=Test_Misc_013-query&x=1 HTTP/1.1',CR,LF,'Host: localhost',CR,LF
  raw,←'X-My-Token: Test_Misc_013-header',CR,LF,'Content-Length: ',(⍕≢body),CR,LF,CR,LF,body
 
- ##.Plodder.⎕SHADOW'G'                              ⍝ Both are locals of `Run` in a running server,
+ ##.Plodder.⎕SHADOW'G'                              ⍝ All three are locals of `Run` in a running server,
  ##.Plodder.⎕SHADOW'R'                              ⍝ so they must be established here
+ ##.Plodder.⎕SHADOW'F'
  ##.Plodder.R←Rumba
+ ##.Plodder.F←##.FilesAndDirs
  ##.Plodder.G←⎕NS''
  g←##.Plodder.G
  g.Server←⎕NS''

@@ -1,2 +1,2 @@
  r←∆GetTestFolder
- r←(739⌶0),'/Plodder-Test-Server'
+ r←##.FilesAndDirs.EnforceSlash(739⌶0),'/Plodder-Test-Server'

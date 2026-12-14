@@ -1,4 +1,4 @@
- {r}←SaveCrashRequest parms;c;d;e;h;m;b;cap;secret;secretQ;saveBody;get;keep;buff;last;note
+ {r}←SaveCrashRequest parms;c;d;e;h;m;b;cap;secret;secretQ;saveBody;get;keep;buff;last;note;filename
 ⍝ HandleError's `customFns` (see `SetErrorParms`): writes what the crashed thread was working on
 ⍝ next to the crash files, as `<crash>.request.json`, so that a crash caused by an ill-formed or
 ⍝ unexpected request can be investigated with that request at hand.
@@ -12,7 +12,9 @@
 ⍝ `SecretHeaders`, `SecretQueryParms` and `EstablishSecrets`). Request bodies are left out unless
 ⍝ `[TRAP]SaveRequestBody` is 1, because a body may carry anything; when they are kept they are capped.
 ⍝ A summary of the request and the name of that file are added to HandleError's `addToMsg`,
-⍝ so that the HTML report says what the thread was working on and where the full data is.
+⍝ so that the HTML report says what the thread was working on and which file holds the full data.
+⍝ The name goes without its folder: the file is next to the report, and `addToMsg` may be passed
+⍝ on to people who have no business knowing the server's folder layout.
 ⍝ Relies on `G` and `R` being around, just like `AppLog` does.
  r←⍬
  :If 0=⎕NC'G'
@@ -86,8 +88,9 @@
  :If ~saveBody
      buff,←⊂'request bodies not saved: see [TRAP]SaveRequestBody'
  :EndIf
+ filename←F.EnforceSlash parms.crashFilename,'.request.json'
  note←⊃{⍺,'; ',⍵}/buff
- note←(⊂note),⊂'Full request in "',parms.crashFilename,'.request.json"'
+ note←(⊂note),⊂'Full request in "',(2⊃A.SplitPath filename),'", next to this report'
  parms.addToMsg←((⊆parms get'addToMsg')~⊂''),note
- (⊂(⎕JSON⍠('Compact' 0))d)⎕NPUT(parms.crashFilename,'.request.json')1
+ (⊂(⎕JSON⍠('Compact' 0))d)⎕NPUT filename 1
 ⍝Done
